@@ -32,7 +32,7 @@ Turkish
  - The pyranto module is available for install via pip
 
 ### Phase 4 [ ]
- - Output localized at runtime
+ - Supports both ASCII and Unicode translation
 
 ### Phase 5 [ ]
  - Custom editor with syntax highlighting, debugging tools.
