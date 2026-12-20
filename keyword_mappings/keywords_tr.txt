@@ -212,7 +212,7 @@ nonlocal                      SKIP
 not                           degildir
 or                            veya
 pass                          gec*
-raise                         firlat*
+raise                         uyar
 return                        don*
 True                          Dogru*
 try                           dene

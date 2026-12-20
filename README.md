@@ -14,7 +14,13 @@ without sacrificing compatibility with the Python ecosystem.
 pip install pyranto
 
 ## How to use (not yet published)
-To run file.py, which was written in a French, execute "pyranto run file.pyr fr".
+To run a Turkish source file, use `pyranto run file.py tr`.
+
+## Translation descriptors
+Pyranto builds its dictionaries at runtime from `keyword_mappings/keywords_<language>.txt`.
+To check that repeated Python names have consistent translations, run
+`python3 tools/check_descriptor.py keyword_mappings/keywords_tr.txt`.
+The checker ignores trailing stars and treats a mix of `SKIP` and a translation as a conflict.
 
 ## Currently Supported Languages
 Turkish

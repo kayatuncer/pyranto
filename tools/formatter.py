@@ -1,7 +1,7 @@
-infile  = "../keywords_tr.txt"
-outfile = "../keywords_tr_formatted.txt"
-left_width = 30
-safety = False
+infile: str = "../keywords_tr.txt"
+outfile: str = "../keywords_tr_formatted.txt"
+left_width: int = 30
+safety: bool = False
 
 if not safety:
     with open(infile) as inf:

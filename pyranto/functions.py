@@ -1,40 +1,59 @@
-from tokenize import generate_tokens, untokenize
-from importlib import import_module
+from pathlib import Path
+from tokenize import NAME, generate_tokens, untokenize
+from typing import Literal, overload
 
-def runpyr(file, lang):
-    keywords, errors = load_localization(lang, "run")
+from .languages import MAPPINGS, LangNotFound, Translations, read_descriptor
+
+
+def runpyr(file: str | Path, lang: str) -> None:
+    keywords, _ = load_localization(lang, "run")
     code = translate(file, keywords)
-    try:
-        exec(code) # currently technically unsafe, as anything could execute if valid
-    except Exception as e:
-        handle_error(e, errors)
+    namespace = {"__name__": "__main__", "__file__": str(file)}
+    exec(compile(code, str(file), "exec"), namespace)
 
-def printpyr(file, lang):
+
+def printpyr(file: str | Path, lang: str) -> None:
     keywords = load_localization(lang, "print")
     code = translate(file, keywords)
     print(code)
 
-def reverse_print(file, lang):
+
+def reverse_print(file: str | Path, lang: str) -> None:
     keywords = load_localization(lang, "reverse")
     code = translate(file, keywords)
     print(code)
 
-def load_localization(lang, mode):
-    localization = import_module(f"pyranto.languages.{lang}")
-    match mode:
-        case "run":     return localization.keywords, localization.errors
-        case "print":   return localization.keywords
-        case "reverse": return localization.reverse
 
-def translate(file, keywords):
-    tokens = []
+@overload
+def load_localization(lang: str, mode: Literal["run"]) -> tuple[Translations, Translations]: ...
+
+
+@overload
+def load_localization(lang: str, mode: Literal["print", "reverse"]) -> Translations: ...
+
+
+def load_localization(lang: str, mode: str) -> Translations | tuple[Translations, Translations]:
+    if not lang.isidentifier():
+        raise LangNotFound(f"Invalid language code: {lang}")
+    try:
+        reverse, errors = read_descriptor(MAPPINGS / f"keywords_{lang}.txt")
+    except FileNotFoundError:
+        raise LangNotFound(f"Language not found: {lang}") from None
+    if mode == "reverse":
+        return reverse
+    keywords = {translated: original for original, translated in reverse.items()}
+    if mode == "run":
+        return keywords, errors
+    return keywords
+
+
+def translate(file: str | Path, keywords: Translations) -> str:
+    tokens: list[tuple[int, str]] = []
     with open(file) as f:
-        
-            for token in generate_tokens(f.readline):
-                
-                tokens.append((token[0],keywords.get(token[1],token[1])))
+        for token in generate_tokens(f.readline):
+            value = token.string
+            if token.type == NAME:
+                value = keywords.get(value, value)
+            tokens.append((token.type, value))
 
-    return(untokenize(tokens))
-
-def handle_error(e, errors):
-    print("error lmao")
+    return untokenize(tokens)

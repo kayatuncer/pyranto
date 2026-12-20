@@ -1,14 +1,15 @@
 from .functions import runpyr, printpyr, reverse_print
+from .languages import LangNotFound
 from pathlib import Path
 import argparse
 
-BASE_DIR = Path("pyranto/pyr_test_files").resolve()
+BASE_DIR: Path = Path("pyranto/pyr_test_files").resolve()
 
-def main():
+def main() -> None:
     parser = argparse.ArgumentParser(
         prog="pyranto",
         description="Execute Python written in human languages.",
-        epilog="Syntax: pyranto <mode> <file> <lang>, example: pyranto run hello.pyr tr"
+        epilog="Syntax: pyranto <mode> <file> <lang>, example: pyranto run hello.py tr"
     )
     
     parser.add_argument("mode", choices=["run", "print", "reverse"])
@@ -16,12 +17,10 @@ def main():
     parser.add_argument("lang")
     
     args = parser.parse_args()
-    file = BASE_DIR / args.file # forcing folder for now
+    file: Path = BASE_DIR / args.file # forcing folder for now
     
-    match args.mode:
-        case "run":
-            runpyr(file, args.lang)
-        case "print":
-            printpyr(file, args.lang)
-        case "reverse":
-            reverse_print(file, args.lang)
+    commands = {"run": runpyr, "print": printpyr, "reverse": reverse_print}
+    try:
+        commands[args.mode](file, args.lang)
+    except LangNotFound as error:
+        parser.error(str(error))
