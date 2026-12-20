@@ -14,25 +14,16 @@ without sacrificing compatibility with the Python ecosystem.
 pip install pyranto
 
 ## How to use (not yet published)
-To run file.pyr, which was written in French, execute "pyranto run file.pyr fr".
+To run file.py, which was written in a French, execute "pyranto run file.pyr fr".
 
-## Supported Languages
+## Currently Supported Languages
 Turkish
 
-## Roadmap
+## Goals
 
-### Phase 1 [x]
- - Transpiler successfully executes valid Python written in a target language
-
-### Phase 2 [ ]
- - Multiple language support
- - Errors displayed in target language
-
-### Phase 3 [ ]
- - The pyranto module is available for install via pip
-
-### Phase 4 [ ]
- - Supports both ASCII and Unicode translation
-
-### Phase 5 [ ]
- - Custom editor with syntax highlighting, debugging tools.
+ - [x] Transpiler successfully executes valid Python written in a target language
+ - [ ] Multiple language support
+ - [ ] Errors displayed in target language
+ - [ ] The pyranto module is available for install via pip
+ - [ ] Supports both ASCII and Unicode translation
+ - [ ] Custom web editor
