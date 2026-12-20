@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyranto"
+version = "0.0.1"
+description = "Translate and run Python programs written with localized keywords."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { file = "LICENSE" }
+dependencies = []
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Education",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Education",
+]
+
+[project.scripts]
+pyranto = "pyranto.cli:main"
+
+[project.urls]
+Repository = "https://github.com/kayatuncer/pyranto"
+
+[tool.setuptools.packages.find]
+include = ["pyranto", "pyranto.*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+pyranto = ["keyword_mappings/keywords_*.txt"]

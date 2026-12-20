@@ -3,7 +3,7 @@
 from pathlib import Path
 
 Translations = dict[str, str]
-MAPPINGS: Path = Path(__file__).resolve().parents[2] / "keyword_mappings"
+MAPPINGS: Path = Path(__file__).resolve().parents[1] / "keyword_mappings"
 
 
 class LangNotFound(LookupError):

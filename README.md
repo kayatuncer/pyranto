@@ -6,9 +6,25 @@ with as seamless of a transition as possible to standard Python,
 without sacrificing compatibility with the Python ecosystem.
 
 ## Features
-- Write Python using multiple languages
-- Transpile to, or execute as if, standard Python
-- Translate standard Python to target human language
+- Write Python using translated keywords, built-in functions and methods
+- Transpile to or execute as standard Python
+- Translate standard Python into a supported human language
+
+## Example
+
+Turkish:
+
+```python
+her i ait aralik(5):
+    yazdir(i)
+```
+
+Equivalent Python:
+
+```python
+for i in range(5):
+    print(i)
+```
 
 ## Installation (not yet published)
 pip install pyranto
@@ -17,9 +33,9 @@ pip install pyranto
 To run a Turkish source file, use `pyranto run file.py tr`.
 
 ## Translation descriptors
-Pyranto builds its dictionaries at runtime from `keyword_mappings/keywords_<language>.txt`.
+Pyranto builds its dictionaries at runtime from `pyranto/keyword_mappings/keywords_<language>.txt`.
 To check that repeated Python names have consistent translations, run
-`python3 tools/check_descriptor.py keyword_mappings/keywords_tr.txt`.
+`python3 tools/check_descriptor.py pyranto/keyword_mappings/keywords_tr.txt`.
 The checker ignores trailing stars and treats a mix of `SKIP` and a translation as a conflict.
 
 ## Currently Supported Languages
