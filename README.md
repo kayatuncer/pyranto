@@ -26,10 +26,13 @@ for i in range(5):
     print(i)
 ```
 
-## Installation (not yet published)
-pip install pyranto
+## Installation
 
-## How to use (not yet published)
+```bash
+pip install pyranto
+```
+
+## How to use
 To run a Turkish source file, use `pyranto run file.py tr`.
 
 ## Translation descriptors
@@ -46,6 +49,6 @@ Turkish
  - [x] Transpiler successfully executes valid Python written in a target language
  - [ ] Multiple language support
  - [ ] Errors displayed in target language
- - [ ] The pyranto module is available for install via pip
+ - [x] The pyranto module is available for install via pip
  - [ ] Supports both ASCII and Unicode translation
  - [ ] Custom web editor
